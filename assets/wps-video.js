@@ -12,7 +12,4 @@ document.addEventListener('click', function (e) {
   iframe.allowFullscreen = true;
   btn.innerHTML = '';
   btn.appendChild(iframe);
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'video_play', { video_id: id, page_path: location.pathname });
-  }
 });
