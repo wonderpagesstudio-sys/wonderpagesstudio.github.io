@@ -10,6 +10,20 @@ document.addEventListener('click', function (e) {
   iframe.title = btn.getAttribute('aria-label') || 'Video YouTube';
   iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
   iframe.allowFullscreen = true;
-  btn.innerHTML = '';
-  btn.appendChild(iframe);
+  // Sopra il velo .wps-yt::after, altrimenti i tocchi non arrivano al player (iPhone: niente autoplay).
+  iframe.style.zIndex = '3';
+  // Il player non può stare dentro un <button>: lo si sostituisce con un div.
+  var box = document.createElement('div');
+  box.className = 'wps-yt';
+  box.appendChild(iframe);
+  var link = document.createElement('a');
+  link.href = 'https://www.youtube.com/shorts/' + id;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'Apri su YouTube ↗';
+  link.style.cssText = 'display:block;padding:10px 0;text-align:center;font-weight:700;color:inherit;text-decoration:underline;';
+  var wrap = document.createElement('div');
+  wrap.appendChild(box);
+  wrap.appendChild(link);
+  btn.replaceWith(wrap);
 });
